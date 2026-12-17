@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico do CNPJ técnico</title>
+<meta name="description" content="Responda algumas perguntas e veja na hora se você é obrigado a fazer o CNPJ técnico em 2027.">
+<meta property="og:title" content="Você é obrigado a fazer o CNPJ técnico?">
+<meta property="og:description" content="Diagnóstico gratuito em 1 minuto, por Marcyo Fortes, contador.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--azul:#034EA2;--tinta:#0B1F3A;--gelo:#F5F7FA;--ciano:#00AEEF;--ambar:#F2A900;
+--bg:light-dark(#F5F7FA,#0B1F3A);--card:light-dark(#fff,#132B4D);--ink:light-dark(#0B1F3A,#F5F7FA);--sub:light-dark(#43546E,#B9C6D8);--line:light-dark(#D5DEEA,#24426B);--sel:light-dark(#E6EEF8,#1B3A63);--acc:light-dark(#034EA2,#00AEEF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:75%;font-weight:800;line-height:1.05;margin:0}
+header{background:var(--tinta);color:#F5F7FA;padding:28px 16px 64px}
+.in{max-width:720px;margin:0 auto}
+.who{font-size:14px;color:#B9C6D8;margin-bottom:18px}
+.who b{color:#F5F7FA}
+header h1{font-size:clamp(34px,8vw,52px)}
+header p{color:#D6E0EE;max-width:560px;margin:14px 0 0;font-size:17px}
+.multa{display:flex;gap:14px;align-items:center;margin-top:22px;border:1px solid #24426B;border-radius:14px;padding:12px 16px;max-width:560px}
+.multa strong{flex:none;font-stretch:75%;font-size:34px;color:var(--ambar);line-height:1;white-space:nowrap}
+.multa span{font-size:15px;color:#D6E0EE}
+main{padding:0 16px 48px}
+form,.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;margin:-40px auto 0;max-width:720px;box-shadow:0 10px 30px rgba(11,31,58,.12)}
+.q{margin-bottom:24px}
+.q>label,.q>.lb{display:block;font-weight:600;font-size:17px;margin-bottom:10px}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--azul);color:#fff;font-size:14px;font-weight:800;margin-right:8px}
+.hint{font-size:14px;color:var(--sub);margin:-4px 0 10px}
+input[type=text],input[type=tel],input[type=email],select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer;background:var(--bg)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--sel)}
+.opt input{width:20px;height:20px;accent-color:var(--azul);flex:none}
+.money{position:relative}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--sub)}.money input{padding-left:44px}
+.cad{border-top:1px solid var(--line);padding-top:20px;margin-top:4px}.cad h2{font-size:26px;margin-bottom:6px}
+button:disabled{opacity:.6;cursor:wait}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--sub)}
+.ok input{width:20px;height:20px;margin-top:2px;accent-color:var(--azul);flex:none}
+button,.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--azul);color:#fff;font:inherit;font-weight:800;font-size:18px;text-decoration:none;cursor:pointer;margin-top:18px}
+button.sec{background:transparent;color:var(--acc);border:1px solid var(--line);font-size:16px;font-weight:600}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
+.err{color:var(--ink);font-weight:600;font-size:14px;margin-top:8px;min-height:1em}
+.res{display:none}
+.res.on{display:block}
+.tag{display:inline-block;font-weight:800;font-stretch:75%;font-size:15px;padding:6px 12px;border-radius:999px;background:var(--azul);color:#fff;margin-bottom:12px}
+.res h2{font-size:clamp(28px,6vw,40px);margin-bottom:10px}
+.res .why{font-size:17px;margin:0 0 18px}
+.conta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 18px}
+.conta div{background:var(--bg);border-radius:12px;padding:12px}
+.conta small{display:block;color:var(--sub);font-size:13px}
+.conta b{font-stretch:75%;font-size:26px}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.bar i{display:block;height:100%;background:var(--azul)}
+.res h3{font-size:22px;margin:22px 0 10px}
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:10px;margin-bottom:12px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;font-size:14px}
+.note{font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.cta{background:var(--tinta);color:#F5F7FA;border-radius:14px;padding:18px;margin-top:22px}
+.cta p{margin:0;color:#D6E0EE}
+.cta .btn{background:var(--azul)}
+footer{text-align:center;font-size:13px;color:var(--sub);padding:0 16px 32px;max-width:720px;margin:0 auto}
+@media(prefers-reduced-motion:no-preference){.res.on{animation:up .35s ease}@keyframes up{from{opacity:0;transform:translateY(12px)}}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="who"><b>Marcyo Fortes</b> · contador · @marcyofortes</div>
+<h1>Você é obrigado a fazer o CNPJ técnico?</h1>
+<p>Responda algumas perguntas e veja na hora o seu caminho para 1º de janeiro de 2027: dispensado, MEI ou CNPJ técnico.</p>
+<div class="multa"><strong>R$ 2.000</strong><span>é a multa para quem é obrigado e não faz a inscrição no prazo.</span></div>
+</div></header>
+
+<main>
+<form id="f" novalidate>
+<div class="q"><label for="nome"><span class="n">1</span>Qual é o seu nome?</label>
+<input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Seu nome completo" required></div>
+
+<div class="q"><div class="lb"><span class="n">2</span>Como você trabalha hoje?</div>
+<div class="opts" id="formaBox"></div></div>
+
+<div class="q"><label for="prof"><span class="n">3</span>Qual é a sua profissão?</label>
+<select id="prof" name="prof"><option value="">Escolha a sua profissão</option></select></div>
+
+<div class="q"><label for="fat"><span class="n">4</span>Quanto você fatura por mês, em média?</label>
+<p class="hint">Tudo o que entra pelo seu trabalho, antes de tirar os gastos. Pix e transferência contam.</p>
+<div class="money"><span>R$</span><input type="text" id="fat" name="fat" inputmode="numeric" placeholder="3.500"></div></div>
+
+<div class="q"><label for="cidade"><span class="n">5</span>Em que cidade você trabalha?</label>
+<input type="text" id="cidade" name="cidade" autocomplete="address-level2" placeholder="Ex.: Brasília"></div>
+
+<div class="cad">
+<h2>Para onde mandamos o seu diagnóstico?</h2>
+<p class="hint">Os três campos são obrigatórios.</p>
+<div class="q"><label for="tel"><span class="n">6</span>Seu WhatsApp, com DDD</label>
+<input type="tel" id="tel" name="tel" autocomplete="tel-national" inputmode="tel" placeholder="(61) 99999-9999" required></div>
+<div class="q"><label for="email"><span class="n">7</span>Seu e-mail</label>
+<input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required></div>
+</div>
+<label class="ok"><input type="checkbox" id="lgpd" name="lgpd">Concordo que o Marcyo Fortes guarde o meu nome, telefone, e-mail e estas respostas para me enviar o diagnóstico e falar comigo sobre ele. Os dados não são passados a ninguém, e eu posso pedir a exclusão a qualquer momento pelo WhatsApp (61) 98312-5100.</label>
+<button type="submit" id="go">Ver o meu diagnóstico</button>
+<div class="err" id="err" role="alert"></div>
+</form>
+
+<section class="res" id="res" aria-live="polite"></section>
+</main>
+
+<footer>Diagnóstico informativo, com as regras conhecidas em dezembro de 2026. Não substitui a análise do seu caso por um contador.</footer>
+
+<script>
+{
+/* Número que recebe os contatos: só dígitos, com 55 e DDD. Ex.: 5561999999999 */
+const WHATS = "5561983125100";
+/* Endereço do receptor no Google Apps Script (termina em /exec) */
+const ENDPOINT = "";
+
+const FORMAS = [
+  ["cpf","Por conta própria, recebendo no meu CPF"],
+  ["app","Motorista ou entregador de aplicativo"],
+  ["cnpj","Já tenho MEI ou empresa aberta e recebo nela"],
+  ["clt","Só tenho carteira assinada"]
+];
+/* m: pode ser MEI · c: profissão com conselho */
+const PROFS = [
+  ["Saúde e profissões com conselho", [
+    ["Psicólogo(a)","c"],["Dentista","c"],["Fisioterapeuta","c"],["Nutricionista","c"],["Médico(a)","c"],["Fonoaudiólogo(a)","c"],["Enfermeiro(a)","c"],
+    ["Advogado(a)","c"],["Contador(a)","c"],["Arquiteto(a)","c"],["Engenheiro(a)","c"],["Corretor(a) de imóveis","c"]]],
+  ["Serviços que podem ser MEI", [
+    ["Eletricista","m"],["Encanador(a)","m"],["Diarista","m"],["Cabeleireiro(a)","m"],["Manicure","m"],["Costureiro(a)","m"],["Pedreiro(a)","m"],["Pintor(a)","m"],["Marceneiro(a)","m"],["Mecânico(a)","m"],["Esteticista","m"],["Confeiteiro(a) ou salgadeiro(a)","m"],["Fotógrafo(a)","m"]]],
+  ["Outra", [["Outra profissão","o"]]]
+];
+
+const $ = i => document.getElementById(i);
+const brl = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LIM = 55000, TETO = 110000;
+
+$("formaBox").innerHTML = FORMAS.map(([v,t]) =>
+  `<label class="opt"><input type="radio" name="forma" id="forma-${v}" value="${v}">${t}</label>`).join("");
+$("prof").innerHTML += PROFS.map(([g,l]) =>
+  `<optgroup label="${g}">${l.map(([n,k]) => `<option value="${n}" data-k="${k}">${n}</option>`).join("")}</optgroup>`).join("");
+
+$("tel").addEventListener("input", e => {
+  const d = e.target.value.replace(/\D/g,"").slice(0,11);
+  e.target.value = d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
+});
+$("fat").addEventListener("input", e => {
+  const d = e.target.value.replace(/\D/g,"").slice(0,7);
+  e.target.value = d ? Number(d).toLocaleString("pt-BR") : "";
+});
+document.querySelectorAll('input[name=forma]').forEach(r => r.addEventListener("change", () => {
+  $("prof").closest(".q").style.display = r.value === "app" && r.checked ? "none" : "";
+}));
+
+const PASSOS = [
+  "Tenha a sua conta gov.br no nível prata ou ouro.",
+  "Entre no Portal de Serviços da Receita Federal (servicos.receitafederal.gov.br) com a conta gov.br.",
+  "Abra o serviço “CNPJ Pessoa Física com Atividade Econômica”.",
+  "Informe a sua ocupação, como você trabalha (lugar fixo, internet ou fora de um estabelecimento), os endereços, o telefone e o e-mail.",
+  "Se a sua profissão tem conselho, preencha a declaração de que está em dia com ele.",
+  "Guarde o número da inscrição. A inscrição é gratuita e você continua pessoa física."
+];
+
+function diag(d){
+  const anual = d.forma === "app" ? d.mes * 12 * 0.25 : d.mes * 12;
+  const base = {anual};
+  if (d.forma === "clt") return {...base, k:"clt", tag:"Fora da regra", t:"Com só carteira assinada, o CNPJ técnico não é para você",
+    why:"A regra vale para quem trabalha por conta própria. Se você também faz trabalhos por fora e recebe no CPF, refaça o diagnóstico marcando essa opção."};
+  if (d.forma === "cnpj") return {...base, k:"cnpj", tag:"Já formalizado", t:"Você usa o CNPJ que já tem",
+    why:"Quem é MEI ou recebe pela própria empresa não precisa do CNPJ técnico. Vale conferir com o seu contador se o MEI continua sendo o melhor caminho em 2027."};
+  if (d.forma === "app") {
+    if (anual < LIM) return {...base, k:"disp", tag:"Dispensado", t:"Você está dispensado do CNPJ técnico",
+      why:`Para motorista e entregador de aplicativo, só 25% do que entra conta no limite. Os seus ${brl(d.mes*12)} no ano contam como ${brl(anual)}, abaixo dos R$ 55 mil do nanoempreendedor.`};
+    return {...base, k:"mei", tag:"Passou do limite", t:"Você precisa se formalizar: MEI ou CNPJ técnico",
+      why:`Contando só 25% do que entra, os seus ${brl(d.mes*12)} no ano viram ${brl(anual)}. Isso passa dos R$ 55 mil do nanoempreendedor.`};
+  }
+  if (d.k === "c") return {...base, k:"obrig", tag:"Obrigado", t:"Você precisa fazer o CNPJ técnico, mesmo faturando pouco",
+    why:`${d.prof} tem conselho profissional e não pode ser MEI. Por isso também não pode ser nanoempreendedor. Com ${brl(anual)} no ano, ou com qualquer outro valor, o caminho é o CNPJ técnico.`};
+  if (d.k === "o") return {...base, k:"ver", tag:"Vamos olhar juntos", t:"O seu caso precisa de uma olhada de perto",
+    why:"A lista final das atividades do nanoempreendedor ainda depende do Comitê Gestor. Manda o seu caso que eu te digo o caminho."};
+  if (anual < LIM) return {...base, k:"disp", tag:"Dispensado", t:"Você está dispensado do CNPJ técnico",
+    why:`${d.prof} pode ser MEI, e ${brl(anual)} no ano fica abaixo dos R$ 55 mil do nanoempreendedor em 2027.`};
+  if (anual <= TETO) return {...base, k:"mei", tag:"Passou do limite", t:"Você precisa se formalizar: MEI ou CNPJ técnico",
+    why:`Com ${brl(anual)} no ano, você passa dos R$ 55 mil do nanoempreendedor. Como ${d.prof.toLowerCase()} pode ser MEI, dá para escolher entre o MEI e o CNPJ técnico. Os custos são diferentes: compare antes.`};
+  return {...base, k:"acima", tag:"Acima do teto do MEI", t:"Você passou também do teto do MEI",
+    why:`Com ${brl(anual)} no ano, você fica acima dos R$ 110 mil do MEI em 2027. O caminho é o CNPJ técnico ou abrir uma empresa, e a escolha muda quanto você paga.`};
+}
+
+function render(d, r){
+  const pct = Math.min(100, r.anual / TETO * 100), lim = LIM / TETO * 100;
+  const conta = (d.forma === "cpf" || d.forma === "app") && d.k !== "o" ? `
+    <div class="conta">
+      <div><small>${d.forma === "app" ? "Conta no limite (25%)" : "Faturamento no ano"}</small><b>${brl(r.anual)}</b></div>
+      <div><small>Limite do nanoempreendedor</small><b>R$ 55 mil</b></div>
+    </div>
+    <div class="bar" role="img" aria-label="Seu faturamento comparado ao limite"><i style="width:${pct.toFixed(1)}%"></i></div>
+    <p class="hint">A barra vai até R$ 110 mil, o teto do MEI em 2027. O limite de R$ 55 mil fica em ${Math.round(lim)}% dela.</p>` : "";
+  const precisa = ["obrig","mei","acima"].includes(r.k);
+  const passos = precisa ? `<h3>Como fazer a inscrição</h3><ol class="steps">${PASSOS.map(p => `<li><span>${p}</span></li>`).join("")}</ol>
+    <p class="hint">O prazo é 1º de janeiro de 2027. Quem é obrigado e não se inscreve leva multa de cerca de R$ 2.000.</p>` :
+    r.k === "disp" ? `<h3>O que fazer agora</h3><ol class="steps">
+      <li><span>Some o que você recebeu mês a mês. Extrato do banco e Pix contam.</span></li>
+      <li><span>Acompanhe: se o faturamento subir e passar do limite, a dispensa acaba.</span></li>
+      <li><span>A lista final das atividades ainda depende do Comitê Gestor. Se mudar, o seu caminho pode mudar.</span></li></ol>` : "";
+  const msg = `Oi, Marcyo! Fiz o diagnóstico do CNPJ técnico.\nNome: ${d.nome}\nComo trabalho: ${d.formaT}${d.prof ? "\nProfissão: " + d.prof : ""}\nFaturamento por mês: ${brl(d.mes)}\nCidade: ${d.cidade || "não informei"}\nResultado: ${r.t}\nQuero conversar sobre o meu caso.`;
+  const link = WHATS ? `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}` : "";
+  $("res").innerHTML = `
+    <span class="tag">${r.tag}</span>
+    <h2>${esc(d.nome)}, ${r.t.charAt(0).toLowerCase() + r.t.slice(1)}</h2>
+    <p class="why">${esc(r.why)}</p>
+    ${conta}${passos}
+    <div class="cta"><p><b>Quer conversar sobre o seu caso?</b> O seu diagnóstico já chegou para mim. Se quiser adiantar, me chama no WhatsApp que eu te digo o que fazer antes de 1º de janeiro de 2027.</p>
+    ${link ? `<a class="btn" href="${link}" target="_blank" rel="noopener">Conversar comigo no WhatsApp</a>` : `<p class="hint" style="color:#D6E0EE;margin-top:12px">Número de WhatsApp ainda não configurado.</p>`}</div>
+    <button class="sec" type="button" id="refaz">Refazer o diagnóstico</button>
+    <p class="note">Regras conhecidas em dezembro de 2026: multa de 10 UPF (cerca de R$ 2.000) pela LC 214/2025, com a redação da LC 227/2026; nanoempreendedor abaixo de 50% do teto do MEI (R$ 110 mil em 2027); profissão com conselho não pode ser MEI; aplicativo conta 25%. Se a Receita publicar outro valor, o resultado muda.</p>`;
+  $("f").style.display = "none";
+  $("res").classList.add("on");
+  $("res").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  $("refaz").addEventListener("click", () => { $("res").classList.remove("on"); $("f").style.display = ""; $("f").scrollIntoView({block:"start"}); });
+}
+
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const forma = document.querySelector('input[name=forma]:checked')?.value;
+  const op = $("prof").selectedOptions[0];
+  const d = {nome: $("nome").value.trim(), forma, formaT: FORMAS.find(f => f[0] === forma)?.[1] || "",
+    prof: forma === "app" ? "" : $("prof").value, k: op?.dataset.k,
+    mes: Number($("fat").value.replace(/\D/g,"")) || 0, cidade: $("cidade").value.trim()};
+  d.tel = $("tel").value.trim(); d.email = $("email").value.trim();
+  const falta = !d.nome ? "Escreva o seu nome." : !forma ? "Escolha como você trabalha." :
+    (forma === "cpf" && !d.prof) ? "Escolha a sua profissão." : ((forma === "cpf" || forma === "app") && !d.mes) ? "Informe quanto você fatura por mês." :
+    $("tel").value.replace(/\D/g,"").length < 10 ? "Escreva o seu WhatsApp com DDD." :
+    !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) ? "Escreva um e-mail válido." :
+    !$("lgpd").checked ? "Marque a caixa de concordância para ver o diagnóstico." : "";
+  $("err").textContent = falta;
+  if (falta) return;
+  const r = diag(d);
+  const go = $("go"); go.disabled = true; go.textContent = "Gerando o seu diagnóstico...";
+  const body = new URLSearchParams({nome: d.nome, telefone: d.tel, email: d.email, forma: d.formaT, profissao: d.prof,
+    faturamento: d.mes ? brl(d.mes) : "", cidade: d.cidade, resultado: r.t, lgpd: "sim",
+    origem: new URLSearchParams(location.search).get("o") || "direto"});
+  const envio = ENDPOINT ? fetch(ENDPOINT, {method: "POST", mode: "no-cors", body}).catch(() => null) : Promise.resolve();
+  Promise.race([envio, new Promise(ok => setTimeout(ok, 6000))]).then(() => {
+    go.disabled = false; go.textContent = "Ver o meu diagnóstico";
+    render(d, r);
+  });
+});
+}
+</script>
+</body>
+</html>
